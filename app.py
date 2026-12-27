@@ -56,23 +56,23 @@ with chart_col2:
         barmode="group",
         title="Path Length (Steps) by Algorithm",
     )
-    st.plotly_chart(fig_path, use_container_width=True)
+    st.plotly_chart(fig_path, width="stretch")
 
 st.subheader("Benchmark Table")
-st.dataframe(filtered_df, use_container_width=True)
+st.dataframe(filtered_df, width="stretch")
 
 media_col1, media_col2 = st.columns(2)
 with media_col1:
     if heatmap_path.exists():
-        st.image(str(heatmap_path), caption="Search Congestion Heatmap", use_container_width=True)
+        st.image(str(heatmap_path), caption="Search Congestion Heatmap", width="stretch")
 with media_col2:
     if gif_path.exists():
-        st.image(str(gif_path), caption="Algorithm Race GIF", use_container_width=True)
+        st.image(str(gif_path), caption="Algorithm Race GIF", width="stretch")
 
 if json_path.exists():
     with st.expander("Inspect results_215.json"):
         st.json(json.loads(json_path.read_text(encoding="utf-8")))
-        frames_dir = base_dir / "race_frames"
+frames_dir = base_dir / "race_frames"
 frame_files = sorted(frames_dir.glob("frame_*.png")) if frames_dir.exists() else []
 
 if frame_files:
@@ -86,5 +86,5 @@ if frame_files:
     st.image(
         str(frame_files[frame_idx]),
         caption=f"{frame_files[frame_idx].name} ({frame_idx + 1}/{len(frame_files)})",
-        use_container_width=True,
+        width="stretch"
     )
