@@ -1,0 +1,16 @@
+dataset,grid_shape,algorithm,explored_nodes,path_length,time_ms
+25x25 (Generated),25x25,BFS,253,71,1.0247
+25x25 (Generated),25x25,DFS,124,115,0.5589
+25x25 (Generated),25x25,Dijkstra,253,71,1.3232
+25x25 (Generated),25x25,Greedy,147,95,0.5243
+25x25 (Generated),25x25,A*,181,71,1.4321
+101x101 (Generated),101x101,BFS,5080,337,26.3118
+101x101 (Generated),101x101,DFS,701,607,3.6727
+101x101 (Generated),101x101,Dijkstra,5080,337,27.6198
+101x101 (Generated),101x101,Greedy,563,459,2.2291
+101x101 (Generated),101x101,A*,4545,337,23.3563
+215x215 (Dataset),215x215,BFS,25926,457,105.188
+215x215 (Dataset),215x215,DFS,1818,1373,5.1929
+215x215 (Dataset),215x215,Dijkstra,25926,457,128.3644
+215x215 (Dataset),215x215,Greedy,584,541,2.6905
+215x215 (Dataset),215x215,A*,17344,457,105.4256
