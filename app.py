@@ -72,3 +72,19 @@ with media_col2:
 if json_path.exists():
     with st.expander("Inspect results_215.json"):
         st.json(json.loads(json_path.read_text(encoding="utf-8")))
+        frames_dir = base_dir / "race_frames"
+frame_files = sorted(frames_dir.glob("frame_*.png")) if frames_dir.exists() else []
+
+if frame_files:
+    st.subheader("Interactive Race Replay (20 Frames)")
+    frame_idx = st.slider(
+        "Frame",
+        min_value=0,
+        max_value=len(frame_files) - 1,
+        value=0,
+    )
+    st.image(
+        str(frame_files[frame_idx]),
+        caption=f"{frame_files[frame_idx].name} ({frame_idx + 1}/{len(frame_files)})",
+        use_container_width=True,
+    )
